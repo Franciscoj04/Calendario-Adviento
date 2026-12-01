@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calendario de Adviento</title>
+<title>Javier te espera dentro</title>
+<meta name="theme-color" content="#0B2B1C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Javier te espera dentro">
+<meta property="og:description" content="24 sorpresas, una cada día. Llama a la puerta para entrar.">
+<meta property="og:url" content="https://franciscoj04.github.io/Calendario-Adviento/">
+<meta property="og:image" content="https://franciscoj04.github.io/Calendario-Adviento/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0B2B1C;--r:#C8322B;--c:#F5F2EB;--o:#D4AF37;--serif:'Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
@@ -100,7 +111,7 @@ button{font:inherit;cursor:pointer}
       </div>
     </button>
   </div>
-  <span class="llama">Toca la puerta para encontrar tu sorpresa</span>
+  <span class="llama">Toca la puerta pa encontrar tu sorpresa</span>
 </main>
 
 <!-- CALENDARIO -->
@@ -122,8 +133,8 @@ button{font:inherit;cursor:pointer}
    CONFIGURACIÓN — cambia solo esto y tus archivos en /media
    ============================================================ */
 const CONFIG = {
-  miNombre: "Javier",
-  novia: "Kathy",
+  miNombre: "Tu hombre de chocolate",
+  novia: "Mi amorcito",
   dedicatoria: "Para que no me extrañes tanto este diciembre, cada día tenes una sorpresa, 24 días en los que te recuerdo lo mucho que te amo."
 };
 
@@ -143,8 +154,8 @@ const CONFIG = {
    ============================================================ */
 const calendarioData = [
   { dia: 1, titulo: "Empieza la magia",
-    mensaje: "Hoy comienza nuestro diciembre.\nCada día vas a encontrar algo mío para ti.",
-    fotos: [{ src: "./media/fotos/dia1.jpg", pie: "El día que todo empezó" }] },
+    mensaje: "Feliz primer dia de diciembre mi amorcito!!.\nQuien diria que despues de pedirle por años a santa el mejor novio del mundo, al fin te lo concedio.",
+    fotos: [{ src: "./media/fotos/dia1.jpeg", pie: "El día que todo empezó" }] },
   { dia: 2, titulo: "Una nota de voz",
     mensaje: "Dale play y escucha con calma.",
     audio: { src: "./media/audios/nota2.mp3", titulo: "Para ti, con cariño" } },
@@ -161,7 +172,7 @@ const calendarioData = [
     mensaje: "Dos fotos que me encantan.",
     fotos: [{ src: "./media/fotos/dia6a.jpg", pie: "Primera foto" }, { src: "./media/fotos/dia6b.jpg", pie: "Segunda foto" }] },
   { dia: 24, titulo: "El gran día",
-    mensaje: "Llegamos al final del calendario, pero no de mis ganas de sorprenderte.\nTe amo muchísimo.\nFeliz Navidad.",
+    mensaje: "Llegamos al final del calendario, pero no de mis ganas de sorprenderte.\nTe quiero muchísimo.\nFeliz Navidad.",
     fotos: [{ src: "./media/fotos/dia24.jpg", pie: "Contigo, siempre" }],
     cupon: "Vale por un regalo muy especial", confeti: true }
 ];
@@ -178,11 +189,11 @@ const D = {};
 for (let i = 1; i <= 24; i++) D[i] = { dia: i, titulo: "Día " + i, mensaje: "Escribe aquí tu mensaje para este día." };
 calendarioData.forEach(x => D[x.dia] = x);
 
-$("#tit").textContent = CONFIG.miNombre + " te espera adentro";
+$("#tit").textContent = " Lista para tu sorpresa del día?";
 $("#placa").textContent = CONFIG.novia;
 $("#nov").textContent = CONFIG.novia;
 $("#ded").textContent = CONFIG.dedicatoria;
-$("#fir").textContent = "Con muuuucho amor, " + CONFIG.miNombre;
+$("#fir").textContent = "Con muuuucho amor, Tu hombre de chocolate";
 if (PREVIEW) { const c = el("div", "", "Modo vista previa"); c.id = "chip"; document.body.append(c); }
 
 /* Nieve */
