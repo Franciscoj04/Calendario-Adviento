@@ -90,6 +90,42 @@ button{font:inherit;cursor:pointer}
 .cupon{border:2px dashed var(--r);border-radius:14px;padding:16px;text-align:center;font:600 1.15rem var(--serif);margin-bottom:6px}
 .cupon button{display:block;margin:12px auto 0;border:0;background:var(--r);color:var(--c);border-radius:99px;padding:9px 20px;font-weight:800;font-size:.85rem}
 .cupon.ok{opacity:.6}.cupon.ok b{text-decoration:line-through}
+.cupon{position:relative;overflow:hidden;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s;cursor:grab}
+.foil.listo{opacity:0}
+.btn{display:block;margin:16px auto 0;border:0;background:var(--o);color:#3a2a00;border-radius:99px;padding:12px 22px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+.btn:disabled{opacity:.65}
+.vela{display:flex;flex-direction:column;align-items:center;background:var(--g);border-radius:14px;padding:26px 14px 18px;margin-bottom:18px;transition:box-shadow .8s}
+.vela.on{box-shadow:inset 0 0 70px #ffb84a99}
+.cera{width:34px;height:84px;border-radius:4px;background:linear-gradient(90deg,#e0d8c6,#F5F2EB,#e0d8c6)}
+.flama{width:16px;height:30px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff,#ffd36b 50%,#ff8a1f);opacity:0;transform:scale(0);transform-origin:bottom;margin-bottom:3px;filter:drop-shadow(0 0 12px #ffb84a)}
+.vela.on .flama{opacity:1!important;transform:none!important;animation:parp 1.2s ease-in-out infinite}
+@keyframes parp{50%{transform:scale(1.1,.92) rotate(-3deg)}}
+.vela .btn{position:relative;overflow:hidden}
+.vela .btn i{position:absolute;left:0;bottom:0;height:100%;width:0;background:#fff6}
+.vela .msg{color:var(--c);margin:16px 0 0;text-align:center}
+.nieve2{position:relative;height:230px;background:var(--g);border-radius:14px;overflow:hidden}
+.copo{position:absolute;background:none;border:0;color:var(--c);font-size:2rem;line-height:1;padding:4px;animation:flota 3s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(12px) rotate(25deg)}}
+.copo.pop{animation:pop .45s forwards}
+@keyframes pop{40%{transform:scale(1.8);color:var(--o)}to{transform:scale(2.8);opacity:0}}
+.sorp{background:var(--r);color:var(--c);border-radius:14px;padding:14px 16px;text-align:center;font:600 1.05rem var(--serif);margin:10px 0 18px;white-space:pre-line}
+.pie+.sorp{margin-top:0}
+.rul{margin-bottom:18px}
+.disco{position:relative;width:280px;max-width:100%;margin:12px auto 0}
+.disco::before{content:"▼";position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:var(--r);font-size:28px;z-index:2}
+.disco canvas{display:block;border-radius:50%;box-shadow:0 8px 24px #0004}
+.triv{margin-bottom:18px}
+.tp{font:600 1.1rem var(--serif)}
+.triv button{display:block;width:100%;text-align:left;border:2px solid #0002;background:none;border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:600;color:inherit}
+.triv button.ok{background:#2E7D4F;color:#fff;border-color:#2E7D4F}
+.triv button.mal{background:#C8322B22;border-color:var(--r);text-decoration:line-through}
+.pista{margin-top:22px;text-align:center;font:italic .95rem var(--serif);color:#6b5d54;border-top:1px dashed #0003;padding-top:14px}
+.prog{height:6px;border-radius:9px;background:#F5F2EB22;max-width:260px;margin:18px auto 8px;overflow:hidden}
+.prog div{height:100%;background:var(--o);width:0;transition:width .6s}
+#cuenta{color:var(--o);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.card.nueva{animation:late 1.8s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 4px #D4AF3788,0 0 26px #D4AF3777}}
 .cf{position:fixed;top:-24px;z-index:99;width:8px;height:12px;pointer-events:none;animation:cae linear forwards;font-size:18px;line-height:1}
 @keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -121,6 +157,7 @@ button{font:inherit;cursor:pointer}
     <h1 id="nov"></h1>
     <p id="ded"></p>
     <em id="fir"></em>
+    <div class="prog"><div id="barra"></div></div><small id="cuenta"></small>
   </header>
   <section id="grid"></section>
 </main>
@@ -149,14 +186,23 @@ const CONFIG = {
      spotify: "https://open.spotify.com/embed/track/ID_DE_LA_CANCION"
      cupon: "Vale por una cena romántica"
      confeti: true   (lluvia de corazones y confeti dorado)
+     cupon: "..."     ahora es un cupón RASPABLE (hay que raspar para descubrirlo y luego canjearlo)
+     vela: "Mensaje que aparece al encender"   (mantener presionado el botón para encender la velita)
+     copos: "Sorpresa escondida"   (12 copos tocables; solo UNO, al azar, guarda la sorpresa)
+     ruleta: ["Premio 1", "Premio 2", ...]   (usa de 6 a 10 premios cortos; solo se gira una vez)
+     trivia: {p:"Pregunta", o:["A","B","C"], c:1, ok:"Si acierta", mal:"Si falla"}   (c = posición correcta, empieza en 0)
+     pista: "Teaser"   (se muestra el día ANTERIOR como "Mañana te espera: ...")
    Los días que no escribas aquí muestran un texto de ejemplo.
    Copia cualquier bloque de abajo para personalizar otro día.
    ============================================================ */
 const calendarioData = [
   { dia: 1, titulo: "Empieza la magia",
-    mensaje: "Feliz primer dia de diciembre mi amorcito!!.\nQuien diria que despues de pedirle por años a santa el mejor novio del mundo, al fin te lo concedio.",
+    mensaje: "Hoy comienza nuestro diciembre.\nCada día vas a encontrar algo mío para ti.",
     fotos: [{ src: "./media/fotos/dia1.jpeg", pie: "El día que todo empezó" }] },
-  { dia: 2, titulo: "Una nota de voz",
+  { dia: 2, titulo: "Un vale para ti",
+    mensaje: "Para que lo uses cuando quieras.",
+    cupon: "Vale por un antojito"},
+  { dia: 23, titulo: "Una nota de voz",
     mensaje: "Dale play y escucha con calma.",
     audio: { src: "./media/audios/nota2.mp3", titulo: "Para ti, con cariño" } },
   { dia: 3, titulo: "Un recuerdo en video",
@@ -171,6 +217,20 @@ const calendarioData = [
   { dia: 6, titulo: "Nuestros momentos",
     mensaje: "Dos fotos que me encantan.",
     fotos: [{ src: "./media/fotos/dia6a.jpg", pie: "Primera foto" }, { src: "./media/fotos/dia6b.jpg", pie: "Segunda foto" }] },
+  { dia: 7, titulo: "Enciende una velita",
+    mensaje: "Mantén presionado el botón y pide un deseo.",
+    vela: "Mi deseo para ti: escribe aquí tu deseo.", pista: "algo muy especial para pedir un deseo" },
+  { dia: 9, titulo: "Cazando copos",
+    mensaje: "Entre todos estos copos, solo uno guarda algo para ti.",
+    copos: "¡Lo encontraste!\nEscribe aquí tu sorpresa.", pista: "una cacería entre la nieve" },
+  { dia: 12, titulo: "La ruleta de la suerte",
+    mensaje: "Gira la ruleta y descubre tu premio.",
+    ruleta: ["Un abrazo largo", "Cena en casa", "Masaje 20 min", "Noche de película", "Un beso extra", "Desayuno en cama", "Un paseo", "Tú eliges"],
+    pista: "tu suerte va a decidir" },
+  { dia: 15, titulo: "¿Cuánto me conoces?",
+    mensaje: "Responde bien para ganar un abrazo.",
+    trivia: { p: "¿Dónde fue nuestra primera cita?", o: ["En el cine", "En un café", "En un parque"], c: 1, ok: "¡Sabía que te acordabas! ❤", mal: "Mmm… intenta otra vez 😉" },
+    pista: "pon a prueba tu memoria" },
   { dia: 24, titulo: "El gran día",
     mensaje: "Llegamos al final del calendario, pero no de mis ganas de sorprenderte.\nTe quiero muchísimo.\nFeliz Navidad.",
     fotos: [{ src: "./media/fotos/dia24.jpg", pie: "Contigo, siempre" }],
@@ -189,7 +249,7 @@ const D = {};
 for (let i = 1; i <= 24; i++) D[i] = { dia: i, titulo: "Día " + i, mensaje: "Escribe aquí tu mensaje para este día." };
 calendarioData.forEach(x => D[x.dia] = x);
 
-$("#tit").textContent = " Lista para tu sorpresa del día?";
+$("#tit").textContent = "Lista para tu sorpresa del día?";
 $("#placa").textContent = CONFIG.novia;
 $("#nov").textContent = CONFIG.novia;
 $("#ded").textContent = CONFIG.dedicatoria;
@@ -245,11 +305,12 @@ L.forEach(([d, s]) => {
   };
   $("#grid").append(b);
 });
+refrescar();
 
 /* Modal */
-let audios = [];
+let audios = [], post = [];
 function abrir(d, b) {
-  const x = D[d], c = $("#contenido"); c.innerHTML = ""; audios = [];
+  const x = D[d], c = $("#contenido"); c.innerHTML = ""; audios = []; post = [];
   c.append(el("div", "dia", "DÍA " + d), el("h2", "", x.titulo));
   if (x.mensaje) c.append(el("p", "msg", x.mensaje));
   if (x.fotos && x.fotos.length) {
@@ -273,16 +334,17 @@ function abrir(d, b) {
   }
   if (x.audio) c.append(reproductor(x.audio));
   if (x.spotify) { const s = el("iframe", "spot"); s.src = x.spotify; s.allow = "encrypted-media"; s.loading = "lazy"; c.append(s) }
-  if (x.cupon) {
-    const w = el("div", "cupon"), t = el("b", "", x.cupon), bt = el("button");
-    const pinta = () => { w.classList.toggle("ok", !!vales[d]); bt.textContent = vales[d] ? "Canjeado ✓" : "Canjear vale"; bt.disabled = !!vales[d] };
-    bt.onclick = () => { vales[d] = 1; ls.set("adviento_vales", vales); pinta(); lluvia() };
-    pinta(); w.append(t, bt); c.append(w);
-  }
-  $("#velo").hidden = false; $(".carta").scrollTop = 0;
+  if (x.vela) c.append(vela(d, x.vela));
+  if (x.copos) c.append(copos(d, x.copos));
+  if (x.ruleta) c.append(ruleta(d, x.ruleta));
+  if (x.trivia) c.append(trivia(d, x.trivia));
+  if (x.cupon) c.append(cupon(d, x.cupon));
+  const sig = D[d + 1];
+  if (d < 24) c.append(el("p", "pista", "Mañana te espera: " + ((sig && sig.pista) || "otra sorpresa que no te imaginas…")));
+  $("#velo").hidden = false; $(".carta").scrollTop = 0; post.forEach(f => f());
   if (x.confeti || d === 24) lluvia();
   if (!vistas.includes(d)) { vistas.push(d); ls.set("adviento_vistas", vistas) }
-  (b || document.querySelector('.card[data-d="' + d + '"]')).classList.add("vista");
+  refrescar();
 }
 
 function reproductor(a) {
@@ -296,6 +358,131 @@ function reproductor(a) {
   au.onended = () => { r.value = 0; b.textContent = "▶" };
   r.oninput = () => { if (au.duration) au.currentTime = r.value / 100 * au.duration };
   return w;
+}
+
+/* ===== Actividades interactivas ===== */
+const st = k => ls.get("adviento_" + k, {});
+const sv = (k, d, v) => { const o = st(k); o[d] = v; ls.set("adviento_" + k, o) };
+
+function refrescar() {
+  document.querySelectorAll(".card").forEach(b => { const d = +b.dataset.d; b.classList.toggle("vista", vistas.includes(d)); b.classList.toggle("nueva", libre(d) && !vistas.includes(d)) });
+  $("#cuenta").textContent = vistas.length + " de 24 puertas abiertas"; $("#barra").style.width = vistas.length / 24 * 100 + "%";
+}
+
+/* Cupón raspable */
+function cupon(d, t) {
+  const w = el("div", "cupon"), cv = el("canvas", "foil"), bt = el("button", "btn"), b = el("b", "", t);
+  const pinta = () => { w.classList.toggle("ok", !!vales[d]); bt.textContent = vales[d] ? "Canjeado ✓" : "Canjear vale"; bt.disabled = !!vales[d]; bt.hidden = false };
+  bt.onclick = () => { vales[d] = 1; ls.set("adviento_vales", vales); pinta(); lluvia() };
+  bt.hidden = true; w.append(b, bt, cv);
+  if (st("rasp")[d]) { cv.hidden = true; pinta() }
+  else post.push(() => raspar(cv, () => { sv("rasp", d, 1); pinta(); lluvia() }));
+  return w;
+}
+function raspar(cv, fin) {
+  const r = cv.getBoundingClientRect(), S = 2; cv.width = r.width * S; cv.height = r.height * S;
+  const g = cv.getContext("2d"), gr = g.createLinearGradient(0, 0, cv.width, cv.height);
+  gr.addColorStop(0, "#f3dc8a"); gr.addColorStop(.5, "#D4AF37"); gr.addColorStop(1, "#a67c1a");
+  g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = "#5a4400"; g.font = "800 " + 15 * S + "px Plus Jakarta Sans,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("✨ RASPA AQUÍ ✨", cv.width / 2, cv.height / 2);
+  g.globalCompositeOperation = "destination-out"; g.lineWidth = 34 * S; g.lineCap = "round";
+  let on = false, lx = 0, ly = 0, n = 0, fin1 = false;
+  const pt = e => { const q = cv.getBoundingClientRect(); return [(e.clientX - q.left) * S, (e.clientY - q.top) * S] };
+  const mv = e => {
+    if (!on || fin1) return; const [x, y] = pt(e); g.beginPath(); g.moveTo(lx, ly); g.lineTo(x + .01, y); g.stroke(); lx = x; ly = y;
+    if (++n % 8) return; const px = g.getImageData(0, 0, cv.width, cv.height).data; let c = 0, t = 0;
+    for (let i = 3; i < px.length; i += 64) { t++; if (!px[i]) c++ }
+    if (c / t > .5) { fin1 = true; cv.classList.add("listo"); setTimeout(() => cv.hidden = true, 700); fin() }
+  };
+  cv.onpointerdown = e => { on = true; cv.setPointerCapture(e.pointerId); [lx, ly] = pt(e); mv(e) };
+  cv.onpointerup = cv.onpointercancel = () => on = false;
+  cv.onpointermove = mv;
+}
+
+/* Velita: mantener presionado */
+function vela(d, txt) {
+  const w = el("div", "vela"), f = el("div", "flama"), bt = el("button", "btn", "Mantén presionado para encender"), br = el("i"), m = el("p", "msg", typeof txt === "string" ? txt : "");
+  w.append(f, el("div", "cera"), bt, m); bt.append(br); m.hidden = true;
+  const on = () => { w.classList.add("on"); bt.textContent = "Tu velita está encendida 🕯️"; bt.disabled = true; m.hidden = false; navigator.vibrate && navigator.vibrate(40) };
+  if (st("vela")[d]) { on(); return w }
+  let t, p = 0;
+  const parar = () => { clearInterval(t); if (!w.classList.contains("on")) { p = 0; br.style.width = 0; f.style.opacity = 0; f.style.transform = "scale(0)" } };
+  bt.onpointerdown = e => {
+    e.preventDefault(); clearInterval(t);
+    t = setInterval(() => {
+      p += 100 / 32; br.style.width = p + "%"; f.style.opacity = p / 100; f.style.transform = "scale(" + p / 100 + ")";
+      if (p >= 100) { clearInterval(t); sv("vela", d, 1); on(); lluvia() }
+    }, 50);
+  };
+  bt.onpointerup = bt.onpointerleave = bt.onpointercancel = parar;
+  return w;
+}
+
+/* Copos tocables: solo uno tiene sorpresa */
+function copos(d, txt) {
+  const w = el("div", "campo"), inf = el("p", "pie"), n = 12, sc = st("copo");
+  if (sc[d] == null) sv("copo", d, Math.floor(Math.random() * n));
+  const sec = st("copo")[d], rev = el("div", "sorp", txt), campo = el("div", "nieve2");
+  const hallado = () => !!st("copoh")[d];
+  rev.hidden = !hallado(); inf.textContent = hallado() ? "¡Lo encontraste! ❄" : "Toca los copos… solo uno guarda una sorpresa ❄";
+  for (let i = 0; i < n; i++) {
+    const b = el("button", "copo", "❄");
+    b.style.cssText = "left:" + (6 + (i % 4) * 24 + Math.random() * 8) + "%;top:" + (6 + Math.floor(i / 4) * 30 + Math.random() * 8) + "%;animation-delay:" + Math.random() * 2 + "s";
+    b.onclick = () => {
+      b.disabled = true; b.classList.add("pop"); setTimeout(() => b.remove(), 450);
+      if (i === sec) { sv("copoh", d, 1); rev.hidden = false; inf.textContent = "¡Lo encontraste! ❄"; lluvia() }
+      else if (!hallado()) inf.textContent = ["Solo nieve…", "Casi…", "Sigue buscando", "Ese no era ❄"][i % 4];
+    };
+    campo.append(b);
+  }
+  w.append(campo, inf, rev); return w;
+}
+
+/* Ruleta de premios (se gira una sola vez) */
+function ruleta(d, P) {
+  const w = el("div", "rul"), cv = el("canvas"), box = el("div", "disco"), bt = el("button", "btn", "¡Girar la ruleta!"), res = el("p", "sorp"), n = P.length, seg = 360 / n, S = 2, Z = 280, C = Z * S / 2;
+  cv.width = cv.height = Z * S; cv.style.width = cv.style.height = "100%";
+  const g = cv.getContext("2d"), rad = a => a * Math.PI / 180;
+  P.forEach((p, i) => {
+    const oro = n % 2 && i === n - 1, roja = !oro && i % 2 === 0;
+    g.beginPath(); g.moveTo(C, C); g.arc(C, C, C - 4, rad(-90 + i * seg), rad(-90 + (i + 1) * seg)); g.closePath();
+    g.fillStyle = oro ? "#D4AF37" : roja ? "#C8322B" : "#F5F2EB"; g.fill();
+    g.save(); g.translate(C, C); g.rotate(rad((i + .5) * seg) - Math.PI / 2 + Math.PI / 2); g.rotate(-Math.PI / 2);
+    g.fillStyle = roja ? "#F5F2EB" : "#2a2320"; g.font = "800 " + 13 * S + "px Plus Jakarta Sans,sans-serif"; g.textAlign = "right"; g.textBaseline = "middle";
+    g.fillText(p.slice(0, 16), C * .88, 0); g.restore();
+  });
+  g.beginPath(); g.arc(C, C, 22 * S, 0, 7); g.fillStyle = "#F5F2EB"; g.fill(); g.lineWidth = 5 * S; g.strokeStyle = "#D4AF37"; g.stroke();
+  box.append(cv); res.hidden = true; w.append(box, bt, res);
+  const fin = i => { res.textContent = "🎁 Tu premio: " + P[i]; res.hidden = false; bt.disabled = true; bt.textContent = "Ya giraste ✓" };
+  const prev = st("rul")[d];
+  if (prev != null) { cv.style.transform = "rotate(" + (360 - (prev + .5) * seg) + "deg)"; fin(prev); return w }
+  bt.onclick = () => {
+    bt.disabled = true; const i = Math.floor(Math.random() * n); sv("rul", d, i);
+    cv.style.transition = "transform 4.8s cubic-bezier(.12,.7,.1,1)";
+    cv.style.transform = "rotate(" + (360 * 6 + 360 - (i + .5) * seg + (Math.random() - .5) * seg * .6) + "deg)";
+    setTimeout(() => { fin(i); lluvia() }, 5000);
+  };
+  return w;
+}
+
+/* Trivia: se puede reintentar hasta acertar */
+function trivia(d, q) {
+  const w = el("div", "triv"), f = el("p", "sorp"), bs = [];
+  f.hidden = true; w.append(el("p", "tp", q.p));
+  const gana = nuevo => {
+    bs.forEach((b, j) => { b.disabled = true; b.classList.toggle("ok", j === q.c) });
+    f.textContent = q.ok || "¡Correcto! Me conoces muy bien ❤"; f.hidden = false; if (nuevo) { sv("triv", d, 1); lluvia() }
+  };
+  q.o.forEach((o, i) => {
+    const b = el("button", "", o); bs.push(b);
+    b.onclick = () => {
+      if (i === q.c) return gana(true);
+      b.classList.add("mal"); b.disabled = true; f.textContent = q.mal || "Mmm… intenta otra vez 😉"; f.hidden = false;
+    };
+    w.append(b);
+  });
+  w.append(f); if (st("triv")[d]) gana(false); return w;
 }
 
 function cerrar() {
