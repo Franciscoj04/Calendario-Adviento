@@ -203,14 +203,14 @@ const calendarioData = [
     mensaje: "Para que lo uses cuando quieras.",
     cupon: "Vale por un antojito"},
   { dia: 3, titulo: "Un recuerdo en video",
-    mensaje: "Lo feliz que me hace tenerte en mi vida mi amor y aunque no nos tomemos fotos tengo muchos recuerdos que me hacen sonreír.",
-    video: { src: "./media/videos/recuerdo3.mp4" } },
+    mensaje: "Lo feliz que me hace tenerte en mi vida mi amor y aunque no nos tomemos muchas fotos tengo muchos recuerdos que me hacen sonreír.",
+    video: { src: "./media/videos/recuerdo3.mp4", pie: "Y espero seguir recolectando recuerdos a tu lado" } },
   { dia: 4, titulo: "Nuestra canción",
     mensaje: "La cancion que espero poder bailar contigo cuando por fin se te cumpla tu deseo de casarnos JAJAJAJAJ.",
     spotify: "https://open.spotify.com/embed/track/0g9d2hcBECm8eOuxG9w5kH?si=21e05b601c8448b7" },
-  { dia: 5, titulo: "Enciende una velita",
+  { dia: 5, titulo: "Feliz aniversario mi cuchurrumi",
     mensaje: "Mantén presionado el botón y pide un deseo.",
-    vela: "Mi deseo para ti: que podamos pasar el resto de la vida juntos.", pista: "Algo que te haria muy feliz" },
+    vela: "Mi deseo es que podamos pasar el resto de la vida juntos.", pista: "Algo que te haria muy feliz" },
 
   { dia: 6, titulo: "Nuestros momentos",
     mensaje: "Dos fotos que me encantan.",
@@ -333,7 +333,9 @@ function abrir(d, b) {
     const w = el("div", "car"); let v;
     if (x.video.iframe) { v = el("iframe"); v.src = x.video.iframe; v.allowFullscreen = true; v.allow = "autoplay; encrypted-media; picture-in-picture" }
     else { v = el("video"); v.controls = true; v.playsInline = true; v.src = x.video.src }
-    w.append(v); c.append(w);
+    w.append(v);
+    if (x.video.pie) w.append(el("p", "pie", x.video.pie)); // <-- Agrega esta línea
+    c.append(w);
   }
   if (x.audio) c.append(reproductor(x.audio));
   if (x.spotify) { const s = el("iframe", "spot"); s.src = x.spotify; s.allow = "encrypted-media"; s.loading = "lazy"; c.append(s) }
